@@ -373,3 +373,126 @@ footer {
     height: 250px;
   }
 }
+
+/* Interações de doação, voluntariado e localização */
+.link-acao {
+  display: inline-block;
+  margin-top: 12px;
+  color: #14694e;
+  font-weight: bold;
+}
+.link-acao:hover, .link-local { text-decoration: underline; }
+.link-local { color: white; }
+.calculadora, .area-voluntario {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: start;
+}
+.calculadora {
+  align-items: stretch;
+  background: #fff4e8;
+  border-radius: 20px;
+  margin-top: 32px;
+  overflow: hidden;
+  gap: 0;
+}
+.controles-impacto, .painel-impacto, .formulario {
+  padding: clamp(20px, 3.5vw, 40px);
+}
+.controles-impacto h3 { font-size: 1.5rem; }
+.controles-impacto label { margin-top: 20px; }
+.calculadora label, .campo label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+.calculadora input, .campo input {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid #93a69c;
+  border-radius: 8px;
+  background: white;
+  color: #243f33;
+  font: inherit;
+}
+.calculadora input { max-width: 220px; }
+:focus-visible { outline: 3px solid #b35b20; outline-offset: 3px; }
+.sugestoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.sugestoes button {
+  border: 1px solid #758f7e;
+  border-radius: 24px;
+  background: white;
+  padding: 8px 15px;
+  color: #254d3e;
+  font: inherit;
+  cursor: pointer;
+}
+.sugestoes button[aria-pressed="true"] { color: white; background: #185b45; }
+.painel-impacto {
+  background: #215742;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.icone-impacto { font-size: 2.5rem; }
+#impacto {
+  font-size: clamp(1.3rem, 3vw, 2rem);
+  font-weight: bold;
+  line-height: 1.3;
+  margin-top: 10px;
+  overflow-wrap: anywhere;
+}
+.area-voluntario { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+.foto-voluntario {
+  width: 100%;
+  max-height: 375px;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: 16px;
+}
+.formulario { border: 1px solid #d7e2db; }
+.formulario fieldset { min-width: 0; border: none; margin-bottom: 24px; }
+.formulario legend { color: #254d3e; font-size: 1.25rem; font-weight: bold; margin-bottom: 12px; }
+.grade-campos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.linha { grid-column: 1 / -1; }
+.erro, .retorno-cep { display: block; font-size: .87rem; }
+.erro { color: #9e2828; }
+.erro:empty, .retorno-cep:empty, #status-mapa:empty { display: none; }
+input[aria-invalid="true"] { border: 2px solid #a63434; }
+.campo input[aria-invalid="false"] { border-color: #418359; }
+.formulario .botao { font: inherit; font-weight: bold; border: none; cursor: pointer; }
+.formulario .botao:disabled { opacity: .6; }
+#resultado-form:not(:empty), #status-mapa:not(:empty) { margin-top: 12px; }
+#mapa {
+  height: clamp(280px, 40vw, 400px);
+  border-radius: 16px;
+  background: #e9efea;
+  isolation: isolate;
+  z-index: 0;
+}
+.voltar {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 5;
+  background: #153c2e;
+  color: white;
+  border: 1px solid #fff;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-weight: bold;
+}
+@media (max-width: 767px) {
+  .calculadora, .area-voluntario { grid-template-columns: 1fr; }
+  .foto-voluntario { display: none; }
+  .area-voluntario .introducao { margin-bottom: 0; }
+  .grade-campos { grid-template-columns: 1fr; }
+  html { scroll-padding-top: 145px; }
+  .secao, .contato { scroll-margin-top: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
