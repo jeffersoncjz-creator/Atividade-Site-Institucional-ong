@@ -7,8 +7,9 @@
       name="description"
       content="Projeto fictício de ONG de proteção e adoção animal em Cajazeiras-PB."
     />
-    <link rel="stylesheet" href="vendor/leaflet/leaflet.css" />
-    <link rel="stylesheet" href="stylle.css" />
+    <!-- Todo o CSS (inclusive o do Leaflet) está em um único arquivo -->
+    <link rel="stylesheet" href="css/estilo.css" />
+    <!-- Scripts com "defer": rodam depois do HTML carregar, na ordem abaixo -->
     <script defer src="vendor/leaflet/leaflet.js"></script>
     <script defer src="js/script.js"></script>
     <script defer src="js/voluntariado.js"></script>
@@ -47,7 +48,7 @@
             </p>
             <a class="botao" href="#pets">Conheça nossos pets →</a>
           </div>
-          <!-- Carrossel automático de pets: somente HTML e CSS -->
+          <!-- Carrossel automático de pets: somente HTML e CSS (veja .carrossel no CSS) -->
           <div class="carrossel" aria-label="Animais disponíveis para adoção">
             <img
               class="slide slide1"
@@ -199,8 +200,8 @@
             <div class="conteudo-cartao">
               <h3>Feiras de bazar</h3>
               <p>
-                O valor arrecardado vai todo para comprar ração e alimentar
-                anjos de quatro patas .
+                O valor arrecadado vai todo para comprar ração e alimentar anjos
+                de quatro patas.
               </p>
             </div>
           </article>
@@ -262,12 +263,27 @@
             <p>Adote com responsabilidade ou compartilhe a causa com amigos.</p>
           </article>
         </div>
-        <section class="calculadora" id="calculadora" aria-labelledby="titulo-calculadora">
+        <section
+          class="calculadora"
+          id="calculadora"
+          aria-labelledby="titulo-calculadora"
+        >
           <div class="controles-impacto">
             <h3 id="titulo-calculadora">Qual o impacto da sua doação?</h3>
-            <p>Nesta simulação, R$ 25 cobrem uma semana de alimentação para um filhote.</p>
+            <p>
+              Nesta simulação, R$ 25 cobrem uma semana de alimentação para um
+              filhote.
+            </p>
             <label for="valor">Valor da doação (R$)</label>
-            <input id="valor" type="number" lang="pt-BR" inputmode="decimal" min="0.01" step="0.01" value="25" />
+            <input
+              id="valor"
+              type="number"
+              lang="pt-BR"
+              inputmode="decimal"
+              min="0.01"
+              step="0.01"
+              value="25"
+            />
             <div class="sugestoes" aria-label="Valores sugeridos" role="group">
               <button type="button" data-valor="25">R$ 25</button>
               <button type="button" data-valor="50">R$ 50</button>
@@ -279,19 +295,34 @@
             <output for="valor" id="impacto" aria-live="polite"></output>
           </div>
         </section>
-        <noscript>Ative o JavaScript para simular uma doação e validar o formulário.</noscript>
+        <noscript
+          >Ative o JavaScript para simular uma doação e validar o
+          formulário.</noscript
+        >
         <p class="aviso">
           Este é um projeto acadêmico fictício. Não realizamos arrecadação de
           dinheiro nem recebemos doações reais.
         </p>
       </section>
 
-      <section class="secao fundo-claro" id="voluntariado" aria-labelledby="titulo-voluntario">
+      <section
+        class="secao fundo-claro"
+        id="voluntariado"
+        aria-labelledby="titulo-voluntario"
+      >
         <div class="largura area-voluntario">
           <div>
             <h2 id="titulo-voluntario">Seja um voluntário</h2>
-            <p class="introducao">Experimente o cadastro com dados fictícios. Só o CEP é enviado ao ViaCEP para buscar o endereço.</p>
-            <img class="foto-voluntario" src="imagens/luna.jpeg" alt="Luna, um dos animais apresentados pelo projeto" loading="lazy" />
+            <p class="introducao">
+              Preencha o cadastro com seus dados e aguarde nosso contato. As
+              inscrições são salvas e nossa equipe entrará em contato.
+            </p>
+            <img
+              class="foto-voluntario"
+              src="imagens/luna.jpeg"
+              alt="Luna, um dos animais apresentados pelo projeto"
+              loading="lazy"
+            />
           </div>
           <form id="form-voluntario" class="cartao formulario" novalidate>
             <fieldset>
@@ -299,18 +330,48 @@
               <div class="grade-campos">
                 <div class="campo">
                   <label for="nome">Nome</label>
-                  <input id="nome" autocomplete="name" maxlength="100" required aria-describedby="erro-nome" />
+                  <input
+                    id="nome"
+                    autocomplete="name"
+                    maxlength="100"
+                    required
+                    aria-describedby="erro-nome"
+                  />
                   <small class="erro" id="erro-nome" aria-live="polite"></small>
                 </div>
                 <div class="campo">
                   <label for="email">E-mail</label>
-                  <input id="email" type="email" autocomplete="email" required aria-describedby="erro-email" />
-                  <small class="erro" id="erro-email" aria-live="polite"></small>
+                  <input
+                    id="email"
+                    maxlength="200"
+                    type="email"
+                    autocomplete="email"
+                    required
+                    aria-describedby="erro-email"
+                  />
+                  <small
+                    class="erro"
+                    id="erro-email"
+                    aria-live="polite"
+                  ></small>
                 </div>
                 <div class="campo linha">
-                  <label for="senha">Senha de exemplo (mínimo de 8 caracteres)</label>
-                  <input id="senha" type="password" minlength="8" autocomplete="new-password" required aria-describedby="erro-senha" />
-                  <small class="erro" id="erro-senha" aria-live="polite"></small>
+                  <label for="telefone">Telefone para contato</label>
+                  <input
+                    id="telefone"
+                    type="tel"
+                    inputmode="tel"
+                    autocomplete="tel-national"
+                    maxlength="15"
+                    placeholder="(83) 99999-9999"
+                    required
+                    aria-describedby="erro-telefone"
+                  />
+                  <small
+                    class="erro"
+                    id="erro-telefone"
+                    aria-live="polite"
+                  ></small>
                 </div>
               </div>
             </fieldset>
@@ -319,51 +380,94 @@
               <div class="grade-campos">
                 <div class="campo linha">
                   <label for="cep">CEP</label>
-                  <input id="cep" inputmode="numeric" autocomplete="postal-code" placeholder="00000-000" required aria-describedby="erro-cep" />
+                  <input
+                    id="cep"
+                    inputmode="numeric"
+                    autocomplete="postal-code"
+                    placeholder="00000-000"
+                    required
+                    aria-describedby="erro-cep"
+                  />
                   <small class="erro" id="erro-cep" aria-live="polite"></small>
                 </div>
-                <p id="consulta-cep" class="retorno-cep linha" role="status"></p>
+                <p
+                  id="consulta-cep"
+                  class="retorno-cep linha"
+                  role="status"
+                ></p>
                 <div class="campo linha">
                   <label for="rua">Rua ou logradouro</label>
-                  <input id="rua" autocomplete="address-line1" required aria-describedby="erro-rua" />
+                  <input
+                    id="rua"
+                    maxlength="200"
+                    autocomplete="address-line1"
+                    required
+                    aria-describedby="erro-rua"
+                  />
                   <small class="erro" id="erro-rua" aria-live="polite"></small>
                 </div>
                 <div class="campo">
                   <label for="bairro">Bairro</label>
-                  <input id="bairro" autocomplete="address-level3" required aria-describedby="erro-bairro" />
-                  <small class="erro" id="erro-bairro" aria-live="polite"></small>
+                  <input
+                    id="bairro"
+                    maxlength="200"
+                    autocomplete="address-level3"
+                    required
+                    aria-describedby="erro-bairro"
+                  />
+                  <small
+                    class="erro"
+                    id="erro-bairro"
+                    aria-live="polite"
+                  ></small>
                 </div>
                 <div class="campo">
                   <label for="cidade">Cidade</label>
-                  <input id="cidade" autocomplete="address-level2" required aria-describedby="erro-cidade" />
-                  <small class="erro" id="erro-cidade" aria-live="polite"></small>
+                  <input
+                    id="cidade"
+                    maxlength="200"
+                    autocomplete="address-level2"
+                    required
+                    aria-describedby="erro-cidade"
+                  />
+                  <small
+                    class="erro"
+                    id="erro-cidade"
+                    aria-live="polite"
+                  ></small>
                 </div>
                 <div class="campo">
                   <label for="uf">UF</label>
-                  <input id="uf" maxlength="2" autocomplete="address-level1" placeholder="PB" required aria-describedby="erro-uf" />
+                  <input
+                    id="uf"
+                    maxlength="2"
+                    autocomplete="address-level1"
+                    placeholder="PB"
+                    required
+                    aria-describedby="erro-uf"
+                  />
                   <small class="erro" id="erro-uf" aria-live="polite"></small>
                 </div>
               </div>
             </fieldset>
-            <button class="botao" type="submit" disabled>Validar inscrição</button>
+            <button class="botao" type="submit" disabled>
+              Validar inscrição
+            </button>
             <p id="resultado-form" role="status"></p>
           </form>
         </div>
-      </section>
-
-      <section class="secao largura" id="localizacao" aria-labelledby="titulo-mapa">
-        <h2 id="titulo-mapa">Onde atuamos</h2>
-        <p class="introducao">O marcador indica a cidade de Cajazeiras, no sertão da Paraíba.</p>
-        <div id="mapa" aria-label="Mapa interativo de Cajazeiras, Paraíba" role="region"></div>
-        <p id="status-mapa" role="status"></p>
-        <a class="link-acao" href="https://www.openstreetmap.org/#map=13/-6.89/-38.56">Ver Cajazeiras no OpenStreetMap ↗</a>
       </section>
 
       <section class="contato" id="contato">
         <div class="largura">
           <p class="etiqueta">FALE CONOSCO</p>
           <h2>Juntos por mais patinhas felizes!</h2>
-          <p>📍 <a class="link-local" href="#localizacao">Cajazeiras – Paraíba · Ver mapa</a></p>
+          <p>
+            📍
+            <a class="link-local" href="#localizacao"
+              >Cajazeiras – Paraíba · Ver mapa</a
+            >
+          </p>
           <p>
             Entre em contato para conhecer o projeto e saber mais sobre adoção
             responsável.
@@ -379,6 +483,29 @@
           >
         </div>
       </section>
+
+      <!-- Mapa interativo (Leaflet) — js/mapa.js -->
+      <section
+        class="secao largura"
+        id="localizacao"
+        aria-labelledby="titulo-mapa"
+      >
+        <h2 id="titulo-mapa">Onde atuamos</h2>
+        <p class="introducao">
+          O marcador indica a cidade de Cajazeiras, no sertão da Paraíba.
+        </p>
+        <div
+          id="mapa"
+          aria-label="Mapa interativo de Cajazeiras, Paraíba"
+          role="region"
+        ></div>
+        <p id="status-mapa" role="status"></p>
+        <a
+          class="link-acao"
+          href="https://www.openstreetmap.org/#map=13/-6.89/-38.56"
+          >Ver Cajazeiras no OpenStreetMap ↗</a
+        >
+      </section>
     </main>
     <footer>
       <div class="largura">
@@ -386,6 +513,8 @@
         <p>© 2026 • Desenvolvido por Jefferson</p>
       </div>
     </footer>
-    <a class="voltar" href="#inicio" aria-label="Voltar ao início" hidden>↑ Topo</a>
+    <a class="voltar" href="#inicio" aria-label="Voltar ao início" hidden
+      >↑ Topo</a
+    >
   </body>
 </html>

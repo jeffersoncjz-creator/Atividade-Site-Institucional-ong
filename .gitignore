@@ -1,0 +1,5 @@
+# Planilha com dados pessoais dos voluntários: não versionar
+dados/*.xlsx
+dados/voluntarios.tmp
+~$*.xlsx
+__pycache__/
